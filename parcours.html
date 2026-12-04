@@ -39,7 +39,7 @@ const root=document.getElementById('mini-audio-player');
 const list=document.getElementById('capsules');
 const status=document.getElementById('status');
 const speed=document.getElementById('global-speed');
-const BASE_AUDIO='https://raw.githubusercontent.com/dubluc/MinutesHistoriques/main/';
+const BASE_AUDIO='https://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/';
 const params=new URLSearchParams(location.search);
 const trajet=params.get('trajet')||'';
 const fmt=n=>Number.isFinite(n)&&n>=0?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
@@ -56,7 +56,7 @@ function safeAudio(value){
  const v=value.trim();
  // Accept only GitHub raw URLs in this repository or a plain filename.
  if(/^https?:\/\//i.test(v)){
-  try{const u=new URL(v);if(u.hostname!=='raw.githubusercontent.com'||!u.pathname.startsWith('/dubluc/MinutesHistoriques/main/'))return '';return u.href}catch{return ''}
+  try{const u=new URL(v);if(u.hostname!=='raw.githubusercontent.com'||!u.pathname.startsWith('/mirobolant52/MinutesHistoriques/main/'))return '';return u.href}catch{return ''}
  }
  if(v.includes('/')||v.includes('\\')||!v.toLowerCase().endsWith('.mp3'))return '';
  return BASE_AUDIO+encodeURIComponent(v);
