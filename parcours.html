@@ -57,7 +57,7 @@ function safeAudio(value){
  const v=value.trim();
  // Accept only GitHub raw URLs in this repository or a plain filename.
  if(/^https?:\/\//i.test(v)){
-  try{const u=new URL(v);if(u.hostname!=='raw.githubusercontent.com'||!u.pathname.startsWith('/dubluc/MinutesHistoriques/main/'))return '';return u.href}catch{return ''}
+  try{const u=new URL(v);if(u.hostname!=='raw.githubusercontent.com'||!u.pathname.startsWith('/mirobolant52/MinutesHistoriques/main/'))return '';return u.href}catch{return ''}
  }
  if(v.includes('/')||v.includes('\\')||!v.toLowerCase().endsWith('.mp3'))return '';
  return BASE_AUDIO+encodeURIComponent(v);
