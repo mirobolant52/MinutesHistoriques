@@ -79,10 +79,7 @@ function addCapsule(c,styles){
      );
   
      a.href = SITE_BASE + page;
-     a.addEventListener('click', function(e) {
-    e.preventDefault();
-    window.top.location.href = SITE_BASE + page;
-});
+     a.target = '_blank';
  }
  else{
      addText(
