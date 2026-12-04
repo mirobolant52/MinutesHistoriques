@@ -41,51 +41,51 @@
     {
       "prefix": "1-",
       "name": "Bataille des Plaines d'Abraham",
-      "detail": "https://www.minuteshistoriquesqc.ca/les-mh/secteur-plaines-dabraham/bataille-des-plaines-dabraham\t\thttps://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/PA%20Bataille%20des%20Plaines_fr-CA-Wavenet-C.mp3",
-      "page": "",
-      "mp3": ""
+      "detail": "",
+      "page": "https://www.minuteshistoriquesqc.ca/les-mh/secteur-plaines-dabraham/bataille-des-plaines-dabraham",
+      "mp3": "https://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/PA%20Bataille%20des%20Plaines_fr-CA-Wavenet-C.mp3"
     },
     {
       "prefix": "2-",
       "name": "Lindbergh sur les Plaines",
-      "detail": "https://www.minuteshistoriquesqc.ca/les-mh/secteur-plaines-dabraham/lindbergh-sur-les-plaines-dabraham\t\thttps://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/PA%20Lindberg%20%C3%A0%20Qu%C3%A9bec_fr-CA-Wavenet-C.mp3",
-      "page": "",
-      "mp3": ""
+      "detail": "",
+      "page": "https://www.minuteshistoriquesqc.ca/les-mh/secteur-plaines-dabraham/lindbergh-sur-les-plaines-dabraham",
+      "mp3": "https://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/PA%20Lindberg%20%C3%A0%20Qu%C3%A9bec_fr-CA-Wavenet-C.mp3"
     },
     {
       "prefix": "3-",
       "name": "Louis Duchambon de Vergor",
-      "detail": "https://www.minuteshistoriquesqc.ca/les-mh/personnages-historiques/louis-de-vergor\t\thttps://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/PA%20Vergor%2C%20Louis_fr-CA-Wavenet-C.mp3",
-      "page": "",
-      "mp3": ""
+      "detail": "",
+      "page": "https://www.minuteshistoriquesqc.ca/les-mh/personnages-historiques/louis-de-vergor",
+      "mp3": "https://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/PA%20Vergor%2C%20Louis_fr-CA-Wavenet-C.mp3"
     },
     {
       "prefix": "4-",
       "name": "Bois-de-Coulonge",
-      "detail": "https://www.minuteshistoriquesqc.ca/les-mh/secteur-sillery-anse-au-foulon/bois-de-coulonge\t\thttps://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/SY%20Bois%20de%20Coulonge_fr-CA-Wavenet-C.mp3",
-      "page": "",
-      "mp3": ""
+      "detail": "",
+      "page": "https://www.minuteshistoriquesqc.ca/les-mh/secteur-sillery-anse-au-foulon/bois-de-coulonge",
+      "mp3": "https://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/SY%20Bois%20de%20Coulonge_fr-CA-Wavenet-C.mp3"
     },
     {
       "prefix": "5-",
       "name": "Grande-Allée",
-      "detail": "https://www.minuteshistoriquesqc.ca/les-mh/secteur-montcalm-st-sacrement/grande-allée\t\thttps://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/MO%20Grande-All%C3%A9e_fr-CA-Wavenet-C.mp3",
-      "page": "",
-      "mp3": ""
+      "detail": "",
+      "page": "https://www.minuteshistoriquesqc.ca/les-mh/secteur-montcalm-st-sacrement/grande-allée",
+      "mp3": "https://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/MO%20Grande-All%C3%A9e_fr-CA-Wavenet-C.mp3"
     },
     {
       "prefix": "6-",
       "name": "Louis de Bougainville",
-      "detail": "https://www.minuteshistoriquesqc.ca/les-mh/personnages-historiques/louis-antoine-de-bougainville\t\thttps://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/MO%20Bougainville%2C%20Louis-Antoine%20de_fr-CA-Wavenet-C.mp3",
-      "page": "",
-      "mp3": ""
+      "detail": "",
+      "page": "https://www.minuteshistoriquesqc.ca/les-mh/personnages-historiques/louis-antoine-de-bougainville",
+      "mp3": "https://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/MO%20Bougainville%2C%20Louis-Antoine%20de_fr-CA-Wavenet-C.mp3"
     },
     {
       "prefix": "7-",
       "name": "Appartements Château Saint-Louis",
-      "detail": "https://www.minuteshistoriquesqc.ca/les-mh/secteur-montcalm-st-sacrement/résidences-du-quartier-montcalm/app-château-saint-louis\t\thttps://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/MO%20App%20Chateau%20Saint_Louis_fr-CA-Wavenet-C.mp3",
-      "page": "",
-      "mp3": ""
+      "detail": "",
+      "page": "https://www.minuteshistoriquesqc.ca/les-mh/secteur-montcalm-st-sacrement/résidences-du-quartier-montcalm/app-château-saint-louis",
+      "mp3": "https://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/MO%20App%20Chateau%20Saint_Louis_fr-CA-Wavenet-C.mp3"
     }
   ]
 }
