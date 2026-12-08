@@ -4,161 +4,1052 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parcours audio | Minutes historiques de Québec</title>
+
 <style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;padding:4px;font-family:Arial,sans-serif;color:#202124;background:transparent}
-#mini-audio-player{width:100%;font-family:Arial,sans-serif;color:#202124}
-.speed-line{display:flex;justify-content:flex-end;margin-bottom:5px}
-#mini-audio-player.position-gauche .speed-line,#mini-audio-player.position-seul .speed-line{justify-content:flex-start}
-#mini-audio-player.position-droite .speed-line{justify-content:flex-end}
-#mini-audio-player.position-gauche .speed-control,#mini-audio-player.position-seul .speed-control{text-align:left}
-.speed-control{text-align:right;color:#5f6368;font-size:12px}
-.speed-control select{font-size:12px;padding:2px 4px;border:1px solid #dadce0;border-radius:4px;background:white;color:#202124}
-.audio-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;width:100%;min-height:30px;padding:2px 0}
-.audio-controls{display:flex;align-items:center;gap:6px;min-width:0}
-.audio-row.position-gauche{grid-template-columns:auto minmax(0,1fr)}
-.audio-row.position-gauche .audio-controls{grid-column:1;grid-row:1;justify-self:start}
-.audio-row.position-gauche .description{grid-column:2;grid-row:1;text-align:left}
-.audio-row.position-droite .description{grid-column:1;grid-row:1;text-align:left}
-.audio-row.position-droite .audio-controls{grid-column:2;grid-row:1;justify-self:end}
-.audio-row.position-seul{grid-template-columns:1fr}
-.audio-row.position-seul .description{display:none}
-.audio-row.position-seul .audio-controls{grid-column:1;justify-self:start}
-.audio-row.sans-duree .time{display:none}
-.description{min-width:0;width:100%;text-align:left;justify-self:stretch;line-height:1.35;overflow-wrap:anywhere}
-.prefix{color:#1c1c1c;font-size:15px;font-style:italic}
-.place{color:#734332;font-size:15px;font-style:italic;text-decoration:underline}
-.detail{color:#b45f06;font-size:15px;font-style:italic}
-.time{color:#777;font-size:10px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.play{width:25px;height:25px;padding:0;border:0;border-radius:50%;background:#1976d2;color:white;cursor:pointer}
-.restart{width:21px;height:21px;padding:0;border:0;background:transparent;color:#5f6368;font-size:17px;cursor:pointer}
-.play:disabled,.restart:disabled{opacity:.4;cursor:not-allowed}
-button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #1976d2;outline-offset:2px}
-#status{font-size:12px;color:#a32929;min-height:0}
-@media(max-width:380px){.audio-row{column-gap:4px}.audio-controls{gap:4px}}
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 4px;
+  font-family: Arial, sans-serif;
+  color: #202124;
+  background: transparent;
+}
+
+#mini-audio-player {
+  width: 100%;
+  font-family: Arial, sans-serif;
+  color: #202124;
+}
+
+/* Sélecteur de vitesse */
+
+.speed-line {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 5px;
+}
+
+#mini-audio-player.position-gauche .speed-line,
+#mini-audio-player.position-seul .speed-line {
+  justify-content: flex-start;
+}
+
+#mini-audio-player.position-droite .speed-line {
+  justify-content: flex-end;
+}
+
+.speed-control {
+  text-align: left;
+  color: #5f6368;
+  font-size: 12px;
+}
+
+#mini-audio-player.position-droite .speed-control {
+  text-align: right;
+}
+
+.speed-control select {
+  font-size: 12px;
+  padding: 2px 4px;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  background: white;
+  color: #202124;
+}
+
+/* Lignes audio */
+
+.audio-row {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  column-gap: 6px;
+  width: 100%;
+  min-height: 30px;
+  padding: 2px 0;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Contrôles à gauche */
+
+.audio-row.position-gauche {
+  grid-template-columns: auto minmax(0,1fr);
+}
+
+.audio-row.position-gauche .audio-controls {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.audio-row.position-gauche .description {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: left;
+}
+
+/* Contrôles à droite */
+
+.audio-row.position-droite {
+  grid-template-columns: minmax(0,1fr) auto;
+}
+
+.audio-row.position-droite .description {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: left;
+}
+
+.audio-row.position-droite .audio-controls {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+
+/* Contrôles seulement */
+
+.audio-row.position-seul {
+  grid-template-columns: 1fr;
+}
+
+.audio-row.position-seul .description {
+  display: none;
+}
+
+.audio-row.position-seul .audio-controls {
+  grid-column: 1;
+  justify-self: start;
+}
+
+/* Masquer la durée */
+
+.audio-row.sans-duree .time {
+  display: none;
+}
+
+/* Descriptions */
+
+.description {
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+  justify-self: stretch;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.prefix {
+  color: #1c1c1c;
+  font-size: 15px;
+  font-style: italic;
+}
+
+.place {
+  color: #734332;
+  font-size: 15px;
+  font-style: italic;
+  text-decoration: underline;
+}
+
+.detail {
+  color: #b45f06;
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* Durée */
+
+.time {
+  color: #777;
+  font-size: 10px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Boutons */
+
+.play {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #1976d2;
+  color: white;
+  cursor: pointer;
+}
+
+.restart {
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #5f6368;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.play:disabled,
+.restart:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+/* Messages */
+
+#status {
+  font-size: 12px;
+  color: #a32929;
+  min-height: 0;
+}
+
+/* Petits écrans */
+
+@media(max-width:380px) {
+  .audio-row {
+    column-gap: 4px;
+  }
+
+  .audio-controls {
+    gap: 4px;
+  }
+}
+
 </style>
 </head>
-<body>
-<div id="mini-audio-player">
- <div class="speed-line"><div class="speed-control"><label for="global-speed">Vitesse : </label><select id="global-speed"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select></div></div>
- <div id="status" role="status" aria-live="polite"></div>
- <div id="capsules"></div>
-</div>
-<script>
-(()=>{
-'use strict';
-const root=document.getElementById('mini-audio-player');
-const list=document.getElementById('capsules');
-const status=document.getElementById('status');
-const speed=document.getElementById('global-speed');
-const BASE_AUDIO='https://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/';
-const SITE_BASE='https://sites.google.com/view/minuteshistoriques-testaudio';
-const params=new URLSearchParams(location.search);
-const trajet=params.get('trajet')||'';
-// position=gauche (avant le texte), droite (apres le texte), seul (sans texte).
-// duree=oui/non ; la valeur par defaut conserve le comportement historique.
-const positionParam=(params.get('position')||'droite').toLowerCase();
-const position=['gauche','droite','seul'].includes(positionParam)?positionParam:'droite';
-root.classList.add('position-'+position);
-const afficherDuree=!['non','0','false'].includes((params.get('duree')||'oui').toLowerCase());
-const fmt=n=>Number.isFinite(n)&&n>=0?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
-const setStatus=s=>{status.textContent=s};
-function styleCss(s){
- if(!s||typeof s!=='object')return '';
- const color=typeof s.color==='string'&&/^#[0-9a-fA-F]{3,8}$/.test(s.color)?s.color:null;
- const size=Number(s.size);
- return [color?'color:'+color:'',Number.isFinite(size)&&size>=8&&size<=40?'font-size:'+size+'px':'',s.bold===true?'font-weight:700':'',s.italic===true?'font-style:italic':'',s.underline===true?'text-decoration:underline':''].filter(Boolean).join(';');
-}
-function addText(parent,tag,cls,text,css){const el=document.createElement(tag);el.className=cls;el.textContent=text||'';if(css)el.style.cssText=css;parent.appendChild(el);return el}
-function ouvrirCapsule(url) {
-    window.open(url, 'MinutesHistoriques');
-}
-function safeAudio(value){
- if(typeof value!=='string'||!value.trim())return '';
- const v=value.trim();
- // Accept only GitHub raw URLs in this repository or a plain filename.
- if(/^https?:\/\//i.test(v)){
-  try{const u=new URL(v);if(u.hostname!=='raw.githubusercontent.com'||!u.pathname.startsWith('/mirobolant52/MinutesHistoriques/main/'))return '';return u.href}catch{return ''}
- }
- if(v.includes('/')||v.includes('\\')||!v.toLowerCase().endsWith('.mp3'))return '';
- return BASE_AUDIO+encodeURIComponent(v);
-}
-function addCapsule(c,styles){
- const row=document.createElement('div');
- row.className='audio-row position-'+position+(afficherDuree?'':' sans-duree');
- const controls=document.createElement('div');controls.className='audio-controls';
- const desc=document.createElement('span');desc.className='description';row.appendChild(desc);
- addText(desc,'span','prefix',c.prefix||'',styleCss(styles.prefix));
- const name=String(c.name||'');
- const page = String(c.page || '').trim();
 
-if(page){
-     const a = addText(
-         desc,
-         'a',
-         'place',
-         name,
-         styleCss(styles.place)
-     );
-  
-     a.href = SITE_BASE + page;
-    a.addEventListener('click', function(e) {
-    e.preventDefault();
-    ouvrirCapsule(this.href);
+<body>
+
+<div id="mini-audio-player">
+
+  <div class="speed-line">
+    <div class="speed-control">
+
+      <label for="global-speed">
+        Vitesse :
+      </label>
+
+      <select id="global-speed">
+        <option value="0.75">0,75×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.25">1,25×</option>
+        <option value="1.5">1,5×</option>
+        <option value="1.75">1,75×</option>
+        <option value="2">2×</option>
+      </select>
+
+    </div>
+  </div>
+
+  <div id="status"
+       role="status"
+       aria-live="polite">
+  </div>
+
+  <div id="capsules"></div>
+
+</div>
+
+<script>
+
+(() => {
+
+'use strict';
+
+/* ==================================================
+   ÉLÉMENTS DE LA PAGE
+================================================== */
+
+const root = document.getElementById(
+  'mini-audio-player'
+);
+
+const list = document.getElementById(
+  'capsules'
+);
+
+const status = document.getElementById(
+  'status'
+);
+
+const speed = document.getElementById(
+  'global-speed'
+);
+
+
+/* ==================================================
+   CONFIGURATION
+================================================== */
+
+const BASE_AUDIO =
+  'https://raw.githubusercontent.com/mirobolant52/MinutesHistoriques/main/';
+
+const SITE_BASE =
+  'https://sites.google.com/view/minuteshistoriques-testaudio';
+
+
+/* ==================================================
+   PARAMÈTRES URL
+================================================== */
+
+const params = new URLSearchParams(
+  location.search
+);
+
+const trajet = params.get('trajet') || '';
+
+/*
+  POSITION DES CONTRÔLES
+
+  gauche = contrôles avant description
+  droite = contrôles après description
+  seul   = contrôles uniquement
+
+  DÉFAUT : gauche
+*/
+
+const positionParam = (
+  params.get('position') || 'gauche'
+).toLowerCase();
+
+const position = [
+  'gauche',
+  'droite',
+  'seul'
+].includes(positionParam)
+  ? positionParam
+  : 'gauche';
+
+root.classList.add(
+  'position-' + position
+);
+
+
+/*
+  AFFICHAGE DE LA DURÉE
+
+  duree=oui
+  duree=non
+
+  DÉFAUT : oui
+*/
+
+const afficherDuree = ![
+  'non',
+  '0',
+  'false'
+].includes(
+  (params.get('duree') || 'oui').toLowerCase()
+);
+
+
+/* ==================================================
+   FONCTIONS UTILITAIRES
+================================================== */
+
+const fmt = n =>
+  Number.isFinite(n) && n >= 0
+    ? Math.floor(n / 60) +
+      ':' +
+      String(
+        Math.floor(n % 60)
+      ).padStart(2, '0')
+    : '0:00';
+
+
+const setStatus = s => {
+  status.textContent = s;
+};
+
+
+/* ==================================================
+   STYLES PROVENANT DU JSON
+================================================== */
+
+function styleCss(s) {
+
+  if (!s || typeof s !== 'object') {
+    return '';
+  }
+
+  const color =
+    typeof s.color === 'string' &&
+    /^#[0-9a-fA-F]{3,8}$/.test(s.color)
+      ? s.color
+      : null;
+
+  const size = Number(s.size);
+
+  return [
+
+    color
+      ? 'color:' + color
+      : '',
+
+    Number.isFinite(size) &&
+    size >= 8 &&
+    size <= 40
+      ? 'font-size:' + size + 'px'
+      : '',
+
+    s.bold === true
+      ? 'font-weight:700'
+      : '',
+
+    s.italic === true
+      ? 'font-style:italic'
+      : '',
+
+    s.underline === true
+      ? 'text-decoration:underline'
+      : ''
+
+  ].filter(Boolean).join(';');
+
+}
+
+
+/* ==================================================
+   AJOUT D'ÉLÉMENTS HTML
+================================================== */
+
+function addText(
+  parent,
+  tag,
+  cls,
+  text,
+  css
+) {
+
+  const el = document.createElement(tag);
+
+  el.className = cls;
+
+  el.textContent = text || '';
+
+  if (css) {
+    el.style.cssText = css;
+  }
+
+  parent.appendChild(el);
+
+  return el;
+
+}
+
+
+/* ==================================================
+   OUVERTURE DES CAPSULES
+
+   Utilise toujours le même onglet nommé.
+================================================== */
+
+function ouvrirCapsule(url) {
+
+  window.open(
+    url,
+    'MinutesHistoriques'
+  );
+
+}
+
+
+/* ==================================================
+   VALIDATION DES FICHIERS AUDIO
+================================================== */
+
+function safeAudio(value) {
+
+  if (
+    typeof value !== 'string' ||
+    !value.trim()
+  ) {
+    return '';
+  }
+
+  const v = value.trim();
+
+  /*
+    URL GitHub complète
+  */
+
+  if (/^https?:\/\//i.test(v)) {
+
+    try {
+
+      const u = new URL(v);
+
+      if (
+        u.hostname !==
+          'raw.githubusercontent.com' ||
+        !u.pathname.startsWith(
+          '/mirobolant52/MinutesHistoriques/main/'
+        )
+      ) {
+        return '';
+      }
+
+      return u.href;
+
+    } catch {
+      return '';
+    }
+
+  }
+
+  /*
+    Nom de fichier MP3 simple
+  */
+
+  if (
+    v.includes('/') ||
+    v.includes('\\') ||
+    !v.toLowerCase().endsWith('.mp3')
+  ) {
+    return '';
+  }
+
+  return BASE_AUDIO +
+    encodeURIComponent(v);
+
+}
+
+
+/* ==================================================
+   CRÉATION D'UNE CAPSULE
+================================================== */
+
+function addCapsule(c, styles) {
+
+  const row = document.createElement('div');
+
+  row.className =
+    'audio-row position-' +
+    position +
+    (afficherDuree ? '' : ' sans-duree');
+
+
+  /* ----------------------------------------------
+     CONTENEUR DES CONTRÔLES
+  ---------------------------------------------- */
+
+  const controls = document.createElement('div');
+
+  controls.className = 'audio-controls';
+
+
+  /* ----------------------------------------------
+     DESCRIPTION
+  ---------------------------------------------- */
+
+  const desc = document.createElement('span');
+
+  desc.className = 'description';
+
+  row.appendChild(desc);
+
+
+  /* Préfixe */
+
+  addText(
+    desc,
+    'span',
+    'prefix',
+    c.prefix || '',
+    styleCss(styles.prefix)
+  );
+
+
+  /* Nom du lieu */
+
+  const name = String(
+    c.name || ''
+  );
+
+  const page = String(
+    c.page || ''
+  ).trim();
+
+
+  if (page) {
+
+    const a = addText(
+      desc,
+      'a',
+      'place',
+      name,
+      styleCss(styles.place)
+    );
+
+    a.href = SITE_BASE + page;
+
+    a.addEventListener(
+      'click',
+      function(e) {
+
+        e.preventDefault();
+
+        ouvrirCapsule(this.href);
+
+      }
+    );
+
+  } else {
+
+    addText(
+      desc,
+      'span',
+      'place',
+      name,
+      styleCss(styles.place)
+    );
+
+  }
+
+
+  /* Détails */
+
+  if (c.detail) {
+
+    addText(
+      desc,
+      'span',
+      'detail',
+      ' (' + c.detail + ')',
+      styleCss(styles.detail)
+    );
+
+  }
+
+
+  /* ----------------------------------------------
+     BOUTON LECTURE / PAUSE
+  ---------------------------------------------- */
+
+  const play = addText(
+    controls,
+    'button',
+    'play',
+    '▶'
+  );
+
+  play.type = 'button';
+
+  play.title = 'Lecture / Pause';
+
+  play.setAttribute(
+    'aria-label',
+    'Lecture'
+  );
+
+
+  /* ----------------------------------------------
+     BOUTON RECOMMENCER
+  ---------------------------------------------- */
+
+  const restart = addText(
+    controls,
+    'button',
+    'restart',
+    '↺'
+  );
+
+  restart.type = 'button';
+
+  restart.title = 'Recommencer';
+
+  restart.setAttribute(
+    'aria-label',
+    'Recommencer'
+  );
+
+
+  /* ----------------------------------------------
+     DURÉE
+  ---------------------------------------------- */
+
+  const time = addText(
+    controls,
+    'span',
+    'time',
+    '0:00 / 0:00',
+    styleCss(styles.time)
+  );
+
+
+  /* ----------------------------------------------
+     ÉLÉMENT AUDIO
+  ---------------------------------------------- */
+
+  const audio = document.createElement('audio');
+
+  audio.preload = 'metadata';
+
+  controls.appendChild(audio);
+
+  row.appendChild(controls);
+
+
+  /* ----------------------------------------------
+     SOURCE AUDIO
+  ---------------------------------------------- */
+
+  const url = safeAudio(c.mp3);
+
+  if (!url) {
+
+    play.disabled = true;
+
+    restart.disabled = true;
+
+    time.textContent = 'Sans audio';
+
+  } else {
+
+    audio.src = url;
+
+  }
+
+
+  /* ----------------------------------------------
+     MISE À JOUR DU TEMPS
+  ---------------------------------------------- */
+
+  const update = () => {
+
+    time.textContent =
+      fmt(audio.currentTime) +
+      ' / ' +
+      fmt(audio.duration);
+
+  };
+
+
+  /* ----------------------------------------------
+     MISE À JOUR DU BOUTON
+  ---------------------------------------------- */
+
+  const updateButton = () => {
+
+    play.textContent =
+      audio.paused
+        ? '▶'
+        : '❚❚';
+
+    play.setAttribute(
+      'aria-label',
+      audio.paused
+        ? 'Lecture'
+        : 'Pause'
+    );
+
+  };
+
+
+  /* ----------------------------------------------
+     VITESSE INITIALE
+  ---------------------------------------------- */
+
+  audio.playbackRate = Number(
+    speed.value
+  );
+
+
+  /* ----------------------------------------------
+     ÉVÉNEMENTS AUDIO
+  ---------------------------------------------- */
+
+  audio.addEventListener(
+    'loadedmetadata',
+    update
+  );
+
+  audio.addEventListener(
+    'timeupdate',
+    update
+  );
+
+  audio.addEventListener(
+    'durationchange',
+    update
+  );
+
+  audio.addEventListener(
+    'pause',
+    updateButton
+  );
+
+  audio.addEventListener(
+    'play',
+    updateButton
+  );
+
+
+  /* Fin de lecture */
+
+  audio.addEventListener(
+    'ended',
+    () => {
+
+      audio.currentTime = 0;
+
+      update();
+
+      updateButton();
+
+    }
+  );
+
+
+  /* Erreur audio */
+
+  audio.addEventListener(
+    'error',
+    () => {
+
+      time.textContent = 'Erreur audio';
+
+      play.disabled = true;
+
+      restart.disabled = true;
+
+    }
+  );
+
+
+  /* ----------------------------------------------
+     LECTURE / PAUSE
+  ---------------------------------------------- */
+
+  play.addEventListener(
+    'click',
+    async () => {
+
+      if (!audio.paused) {
+
+        audio.pause();
+
+        return;
+
+      }
+
+      /*
+        Arrêter les autres capsules
+      */
+
+      root.querySelectorAll('audio')
+        .forEach(other => {
+
+          if (other !== audio) {
+            other.pause();
+          }
+
+        });
+
+
+      audio.playbackRate = Number(
+        speed.value
+      );
+
+
+      try {
+
+        await audio.play();
+
+      } catch {
+
+        time.textContent = 'Erreur audio';
+
+      }
+
+    }
+  );
+
+
+  /* ----------------------------------------------
+     RECOMMENCER
+  ---------------------------------------------- */
+
+  restart.addEventListener(
+    'click',
+    () => {
+
+      audio.currentTime = 0;
+
+      update();
+
+    }
+  );
+
+
+  /* ----------------------------------------------
+     AJOUT DE LA LIGNE
+  ---------------------------------------------- */
+
+  list.appendChild(row);
+
+}
+
+
+/* ==================================================
+   CHANGEMENT GLOBAL DE VITESSE
+================================================== */
+
+speed.addEventListener(
+  'change',
+  () => {
+
+    root.querySelectorAll('audio')
+      .forEach(a => {
+
+        a.playbackRate = Number(
+          speed.value
+        );
+
+      });
+
+  }
+);
+
+
+/* ==================================================
+   VALIDATION DU TRAJET
+================================================== */
+
+if (!/^[a-zA-Z0-9_-]+$/.test(trajet)) {
+
+  setStatus(
+    'Trajet absent ou invalide. ' +
+    'Ajoutez ?trajet=nom-du-trajet à l’adresse.'
+  );
+
+  return;
+
+}
+
+
+/* ==================================================
+   CHARGEMENT DU JSON
+================================================== */
+
+setStatus(
+  'Chargement du parcours…'
+);
+
+
+fetch(
+  'parcours/' +
+  encodeURIComponent(trajet) +
+  '.json',
+  {
+    cache: 'no-cache'
+  }
+)
+
+.then(r => {
+
+  if (!r.ok) {
+
+    throw Error(
+      'HTTP ' + r.status
+    );
+
+  }
+
+  return r.json();
+
+})
+
+.then(data => {
+
+  const capsules =
+    Array.isArray(data.capsules)
+      ? data.capsules
+      : [];
+
+
+  if (!capsules.length) {
+
+    throw Error(
+      'Aucune capsule dans le JSON'
+    );
+
+  }
+
+
+  /* Styles du JSON */
+
+  const styles =
+    data.styles &&
+    typeof data.styles === 'object'
+      ? data.styles
+      : {};
+
+
+  /* Style du sélecteur de vitesse */
+
+  const speedEl = root.querySelector(
+    '.speed-control'
+  );
+
+  speedEl.style.cssText = styleCss(
+    styles.speed
+  );
+
+
+  /* Création des capsules */
+
+  capsules.forEach(c => {
+
+    addCapsule(
+      c,
+      styles
+    );
+
+  });
+
+
+  setStatus('');
+
+})
+
+.catch(e => {
+
+  setStatus(
+    'Impossible de charger le trajet « ' +
+    trajet +
+    ' » : ' +
+    e.message
+  );
+
 });
 
- }
- else{
-     addText(
-         desc,
-         'span',
-         'place',
-         name,
-         styleCss(styles.place)
-     );
-}
- if(c.detail)addText(desc,'span','detail',' ('+c.detail+')',styleCss(styles.detail));
- const play=addText(controls,'button','play','▶');play.type='button';play.title='Lecture / Pause';play.setAttribute('aria-label','Lecture');
- const restart=addText(controls,'button','restart','↺');restart.type='button';restart.title='Recommencer';restart.setAttribute('aria-label','Recommencer');
- const time=addText(controls,'span','time','0:00 / 0:00',styleCss(styles.time));
- const audio=document.createElement('audio');audio.preload='metadata';controls.appendChild(audio);row.appendChild(controls);
- const url=safeAudio(c.mp3);
- if(!url){play.disabled=true;restart.disabled=true;time.textContent='Sans audio'}
- else audio.src=url;
- const update=()=>{time.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration)};
- const updateButton=()=>{play.textContent=audio.paused?'▶':'❚❚';play.setAttribute('aria-label',audio.paused?'Lecture':'Pause')};
- audio.playbackRate=Number(speed.value);
- audio.addEventListener('loadedmetadata',update);
- audio.addEventListener('timeupdate',update);
- audio.addEventListener('durationchange',update);
- audio.addEventListener('pause',updateButton);
- audio.addEventListener('play',updateButton);
- audio.addEventListener('ended',()=>{audio.currentTime=0;update();updateButton()});
- audio.addEventListener('error',()=>{time.textContent='Erreur audio';play.disabled=true;restart.disabled=true});
- play.addEventListener('click',async()=>{
-  if(!audio.paused){audio.pause();return}
-  root.querySelectorAll('audio').forEach(other=>{if(other!==audio)other.pause()});
-  audio.playbackRate=Number(speed.value);
-  try{await audio.play()}catch{time.textContent='Erreur audio'}
- });
- restart.addEventListener('click',()=>{audio.currentTime=0;update()});
- list.appendChild(row);
-}
-speed.addEventListener('change',()=>root.querySelectorAll('audio').forEach(a=>a.playbackRate=Number(speed.value)));
-if(!/^[a-zA-Z0-9_-]+$/.test(trajet)){setStatus('Trajet absent ou invalide. Ajoutez ?trajet=nom-du-trajet à l’adresse.');return}
-setStatus('Chargement du parcours…');
-fetch('parcours/'+encodeURIComponent(trajet)+'.json',{cache:'no-cache'})
-.then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
-.then(data=>{
- const capsules=Array.isArray(data.capsules)?data.capsules:[];
- if(!capsules.length)throw Error('Aucune capsule dans le JSON');
- const styles=data.styles&&typeof data.styles==='object'?data.styles:{};
- const speedEl=root.querySelector('.speed-control');speedEl.style.cssText=styleCss(styles.speed);
- capsules.forEach(c=>addCapsule(c,styles));setStatus('');
-})
-.catch(e=>setStatus('Impossible de charger le trajet « '+trajet+' » : '+e.message));
+
 })();
+
 </script>
+
 </body>
 </html>
