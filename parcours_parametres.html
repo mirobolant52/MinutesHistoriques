@@ -90,7 +90,7 @@ function addCapsule(c,styles){
  const name=String(c.name||'');
  const page = String(c.page || '').trim();
 
- if(page){
+if(page){
      const a = addText(
          desc,
          'a',
@@ -100,8 +100,11 @@ function addCapsule(c,styles){
      );
   
      a.href = SITE_BASE + page;
-     a.target = '_blank';
-     a.rel = 'noopener noreferrer';
+    a.addEventListener('click', function(e) {
+    e.preventDefault();
+    ouvrirCapsule(this.href);
+});
+
  }
  else{
      addText(
