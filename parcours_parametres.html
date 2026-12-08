@@ -71,6 +71,9 @@ function styleCss(s){
  return [color?'color:'+color:'',Number.isFinite(size)&&size>=8&&size<=40?'font-size:'+size+'px':'',s.bold===true?'font-weight:700':'',s.italic===true?'font-style:italic':'',s.underline===true?'text-decoration:underline':''].filter(Boolean).join(';');
 }
 function addText(parent,tag,cls,text,css){const el=document.createElement(tag);el.className=cls;el.textContent=text||'';if(css)el.style.cssText=css;parent.appendChild(el);return el}
+function ouvrirCapsule(url) {
+    window.open(url, 'MinutesHistoriques');
+}
 function safeAudio(value){
  if(typeof value!=='string'||!value.trim())return '';
  const v=value.trim();
